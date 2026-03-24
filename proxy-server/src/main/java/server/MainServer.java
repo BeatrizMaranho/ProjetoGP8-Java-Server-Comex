@@ -8,9 +8,6 @@ import server.handler.StaticFileHandler;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 
-/*
-Responsável: Nando Balzaneli
-*/
 
 public class MainServer {
     public static void main(String[] args) {
@@ -30,7 +27,8 @@ public class MainServer {
             server.createContext("/api", new ProxyHandler(backendBase));
 
             // 🔹 Serve o frontend (ajuste o caminho abaixo conforme sua pasta real)
-            server.createContext("/", new StaticFileHandler("C:\\Mous-Track-main\\frontend"));
+            // Isso faz o servidor procurar a pasta 'frontend' que está no mesmo nível do projeto
+            server.createContext("/", new StaticFileHandler("./frontend"));
 
             // executor (pool de threads) - Usa thread pool (8 threads).
             server.setExecutor(java.util.concurrent.Executors.newFixedThreadPool(8));
