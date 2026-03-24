@@ -1,0 +1,55 @@
+<!--Responsável: Laura Pereira-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Repositório - Documentos</title>
+
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/repository.css">
+</head>
+<body data-page="repository">
+
+  <div id="sidebarMount"></div>
+
+  <main class="page-with-sidebar">
+    <header class="repo-header">
+      <h1>REPOSITÓRIO</h1>
+      <div class="search-wrap" role="search">
+        <span class="loupe" aria-hidden="true">🔍</span>
+        <input id="docSearch" class="search-input" type="search" placeholder="Pesquisar" aria-label="Pesquisar documentos">
+      </div>
+    </header>
+
+  <section class="repo-wrap">
+    <div class="repo-crumb">
+      <a href="repository.html">REPOSITÓRIO</a> <span>›</span> <strong id="folderTitle">Processo 497cc8b0</strong>
+    </div>
+
+    <table class="docs-table" aria-label="Documentos da pasta">
+      <thead>
+        <tr>
+          <th class="col-icon"></th>
+          <th>Nome</th>
+          <th class="col-date">Criado</th>
+        </tr>
+      </thead>
+      <tbody id="docsTbody">
+        <!-- preenchido via JS -->
+        <tr>
+          <td class="col-icon"><img src="assets/img/icons/documento.svg" width="20" alt="Documento"></td>
+          <td><a href="#" class="doc-link">teste03.xml</a></td>
+          <td class="col-date">2025-12-04</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/repository-doc.js"></script>
+</body>
+</html>

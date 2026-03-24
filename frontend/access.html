@@ -1,0 +1,75 @@
+<!--Responsável: Juliana Prado-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Acesso</title>
+
+  <!-- estilos base -->
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/access.css">
+</head>
+
+<body data-page="access">
+
+  <!-- Sidebar padrão -->
+  <div id="sidebarMount"></div>
+
+  <main class="page-with-sidebar">
+    <header class="acc-header">
+      <h1>ACESSO</h1>
+    </header>
+
+    <section class="acc-body">
+      <form id="accForm" class="access-form" autocomplete="off" novalidate>
+
+        <div class="field">
+          <label class="label" for="accName">Nome Completo</label>
+          <input id="accName" type="text" class="input" placeholder="Value">
+        </div>
+
+        <div class="field">
+          <label class="label" for="accEmail">Email</label>
+          <input id="accEmail" type="email" class="input" placeholder="Value">
+        </div>
+
+        <div class="field field-inline">
+          <div class="field-col">
+            <label class="label" for="accPass">Senha</label>
+            <input id="accPass" type="text" class="input" placeholder="Value">
+          </div>
+          <button type="button" id="btnGenPass" class="btn small">Gerar</button>
+        </div>
+
+        <div class="field">
+          <label class="label" for="accProcess">Processo</label>
+          <select id="accProcess" class="input select">
+            <option>Value</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="accClient">Cliente</label>
+          <select id="accClient" class="input select">
+            <option>Value</option>
+          </select>
+        </div>
+
+        <div id="accFeedback" class="feedback"></div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary wide">Enviar</button>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/access.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!--Responsável: Ana Beatriz Maranho-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rastreamento</title>
+
+  <!-- estilos base e da sidebar (os mesmos que já usamos) -->
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <!-- estilo desta tela -->
+  <link rel="stylesheet" href="assets/css/tracking.css">
+</head>
+<body data-page="tracking">
+  <!-- Sidebar padrão -->
+  <div id="sidebarMount"></div>
+
+  <main class="page-with-sidebar">
+    <header class="trk-header">
+      <h1>RASTREIO</h1>
+      <p class="hint">Insira o AWB (aéreo) ou Container / BL / Booking (marítimo)</p>
+
+      <form id="trkForm" class="search-line" role="search" autocomplete="off">
+        <input id="trkInput" class="trk-input" type="search" placeholder="Value" aria-label="Código de rastreio">
+        <button class="trk-btn" type="submit">Buscar</button>
+      </form>
+
+      <div id="trkFeedback" class="trk-feedback" aria-live="polite"></div>
+    </header>
+
+    <section class="trk-body">
+      <!-- Linha do tempo -->
+      <div class="timeline" aria-label="Linha do tempo do rastreio">
+        <div class="timeline__dates" id="tlDates">
+          <!-- datas por passo (preenchidas via JS) -->
+        </div>
+
+        <div class="timeline__bar">
+          <div class="timeline__bar-fill" id="tlFill"></div>
+        </div>
+
+        <ol class="timeline__steps" id="tlSteps">
+          <!-- passos (labels e cidades; preenchidos e atualizados via JS) -->
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/tracking.js"></script>
+</body>
+</html>

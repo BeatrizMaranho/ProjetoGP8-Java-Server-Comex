@@ -1,0 +1,191 @@
+/*Responsável: Laura Pereira*/
+:root {
+  --page-bg: #F5F5F5;
+  --lane-bg: #3C6B61;
+  --ink: #0F1815;
+  --ink-2: #3b4c47;
+  --line: #C8D6D1;
+  --row: #F2F6F5;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* ====== HEADER ====== */
+.repo-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 28px 0;
+}
+.repo-header h1 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  margin: 0;
+}
+.search-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  width: 360px;
+  height: 38px;
+  background: var(--white);
+  padding: 0 12px;
+}
+.loupe {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+}
+.search-input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 13px;
+}
+
+/* ====== CONTAINER ====== */
+.repo-wrap {
+  max-width: 1150px; /* antes 980px — tabela mais larga */
+  margin: 40px auto 60px;
+  padding: 0 24px;
+}
+
+/* ====== TABELA ====== */
+.repo-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto; /* antes fixed — permite colunas se ajustarem melhor */
+  font-size: 14px;
+  color: var(--ink-2);
+  border-spacing: 0 8px; /* mais espaço visual entre linhas */
+}
+
+.repo-table thead th {
+  text-align: left;
+  font-weight: 700;
+  padding: 14px 20px; /* mais espaço lateral */
+  border-bottom: 1px solid var(--line);
+}
+
+.repo-table thead th.col-icon {
+  width: 50px;
+}
+
+.repo-table thead th.col-qty {
+  width: 200px;
+  text-align: center;
+}
+
+.repo-table tbody td {
+  padding: 18px 20px; /* mais espaçamento vertical e horizontal */
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  background: transparent;
+}
+
+.repo-table tbody tr {
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+
+.repo-table tbody tr:hover {
+  background: var(--row);
+}
+
+.repo-table tbody td.col-icon {
+  width: 50px;
+}
+
+.repo-table img {
+  display: block;
+  opacity: 0.95;
+}
+
+/* ====== RESPONSIVO ====== */
+@media (max-width: 760px) {
+  .repo-wrap {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+
+  .repo-table thead th.col-qty,
+  .repo-table tbody td.col-qty {
+    display: none;
+  }
+
+  .repo-table tbody td {
+    padding: 14px 10px;
+  }
+}
+
+  /*repository-doc*/
+
+.docs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5em;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px #0001;
+}
+
+.docs-table th, .docs-table td {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.docs-table th {
+  background: #f5f5fa;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.docs-table tr {
+  transition: background 0.2s;
+}
+
+.docs-table tr:nth-child(even) {
+  background: #fafaff;
+}
+
+.docs-table tr:hover {
+  background: #f0f4ff;
+}
+
+.col-icon {
+  width: 36px;
+  text-align: center;
+}
+
+.doc-link {
+  color: #4b2aad;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.doc-link:hover {
+  color: #2a1a6b;
+  text-decoration: underline;
+}
+
+.col-date {
+  color: #888;
+  font-size: 0.98em;
+  white-space: nowrap;
+}

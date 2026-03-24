@@ -1,0 +1,138 @@
+/*Responsável: Ana Beatriz Maranho*/
+/* ===== Sidebar padrão (usar em TODAS as páginas) ===== */
+:root{
+  --sidebar-bg:    #4E7367;   /* verde base */
+
+  --sidebar-w: 84px;               /* largura colapsada */
+  --sidebar-w-expanded: 240px;     /* largura expandida no hover */
+
+  --icon-size: 22px;
+  --row-h: 48px;
+
+  --active-bg: #1F4F46;            /* faixa escura do ativo */
+  --active-color: #EAF6F2;
+}
+
+/* fixa na lateral esquerda */
+.sidebar{
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-w);
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  transition: width .2s ease;
+  overflow: visible;
+}
+.sidebar:hover{
+  width: var(--sidebar-w-expanded);
+}
+
+/* ===== LOGO CENTRALIZADA ===== */
+.menu-logo{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px 0 10px;
+}
+.menu-logo img{
+  width: 70px;
+  height: auto;
+  display: block;
+}
+
+/* lista de itens */
+.menu{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+/* item base */
+.menu-item{
+  height: var(--row-h);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 0 20px;
+  border-radius: 8px;
+  color: #E9F5F2;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+
+/* ícones */
+.menu-item img{
+  width: var(--icon-size);
+  height: var(--icon-size);
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* “Sair” colado embaixo */
+.menu-item.exit{
+  margin-top: auto;
+  padding-bottom: 14px;
+}
+
+/* rótulos aparecem só no expandido */
+.menu-label{
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 0;
+  width: 0;
+  transform: translateX(-6px);
+  transition: opacity .15s ease, transform .15s ease, width .15s ease;
+  color: #E9F5F2;
+  font-size: 13px;
+}
+
+.sidebar:hover .menu-label{
+  opacity: 1;
+  width: auto;
+  transform: translateX(0);
+}
+
+/* ativo */
+.menu-item.is-active{
+  background: var(--active-bg);
+}
+.sidebar:hover .menu-item.is-active .menu-label{
+  color: var(--active-color);
+}
+
+/* foco acessível */
+.menu-item:focus-visible{
+  outline: 2px solid #EAF6F2;
+  outline-offset: 2px;
+}
+
+/* conteúdo após sidebar */
+.sidebar {
+  z-index: 999; /* sempre acima do conteúdo */
+}
+
+.page-with-sidebar {
+  margin-left: var(--sidebar-w);
+  padding-top: 20px; /* evita corte no topo */
+}
+/* ===== Centralizar levemente à direita quando sidebar está fechada ===== */
+.sidebar:not(:hover) .menu-item {
+  justify-content: flex-start; /* permite ajustar com padding */
+  padding-left: 30px; /* desloca ligeiramente o ícone para a direita */
+}
+
+.sidebar:not(:hover) .menu-item img {
+  margin: 0; /* remove centralização total */
+}
+
+.sidebar:not(:hover) .menu-label {
+  display: none; /* esconde completamente os textos */
+}

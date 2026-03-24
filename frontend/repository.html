@@ -1,0 +1,52 @@
+<!--Responsável: Laura Pereira-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Repositório</title>
+
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/repository.css">
+</head>
+<body data-page="repository">
+
+  <div id="sidebarMount"></div>
+
+  <main class="page-with-sidebar">
+    <header class="repo-header">
+      <h1>REPOSITÓRIO</h1>
+      <div class="search-wrap" role="search">
+        <img src="assets/img/icons/pesquisa.svg" alt="Pesquisar" class="loupe">
+        <input id="repoSearch" class="search-input" type="search" placeholder="Pesquisar" aria-label="Pesquisar no repositório">
+      </div>
+    </header>
+
+    <section class="repo-wrap">
+      <table class="repo-table" aria-label="Lista de processos no repositório">
+        <thead>
+          <tr>
+            <th class="col-icon" scope="col">
+              <img src="assets/img/icons/pastapreta.svg" alt="Ícone de pasta">
+            </th>
+            <th scope="col">Código</th>
+            <th scope="col">Nome</th>
+            <th scope="col">Responsável</th>
+            <th scope="col">Criado</th>
+            <th scope="col" class="col-qty">Quantidade documentos</th>
+          </tr>
+        </thead>
+        <!-- mudança -->
+        <tbody id="repoTbody">
+          <!-- As linhas dos processos serão inseridas aqui pelo JS -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/repository.js"></script>
+</body>
+</html>
